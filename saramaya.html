@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saramaya Transport</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D62828;
+    --red-dark: #A01010;
+    --red-light: #FF4444;
+    --white: #FAFAFA;
+    --off-white: #F0EEEA;
+    --dark: #1A1A1A;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(214,40,40,0.97);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.18);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-logo .kangaroo-icon {
+    width: 44px; height: 44px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .nav-logo span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: white;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: white; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(214,40,40,0.18) 0%, transparent 70%),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.012) 40px,
+        rgba(255,255,255,0.012) 41px
+      );
+  }
+
+  .hero-stripe {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 42%;
+    background: var(--red);
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 0.92;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px;
+    max-width: 760px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red);
+    color: white;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    color: white;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    color: var(--red-light);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 1.2rem; font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    margin: 24px 0 40px;
+    line-height: 1.6;
+    max-width: 480px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white; border: none;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 36px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  /* Big Kangaroo SVG */
+  .hero-kangaroo {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    z-index: 3;
+    width: clamp(220px, 30vw, 420px);
+    opacity: 0.92;
+    animation: kangarooBounce 3s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  @keyframes kangarooBounce {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-18px) rotate(1deg); }
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--red);
+    padding: 24px 80px;
+    display: flex; gap: 60px; flex-wrap: wrap;
+  }
+
+  .stat { color: white; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section {
+    padding: 100px 80px;
+  }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 28px; height: 2px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 48px;
+  }
+
+  /* ─── ROUTES / HORAIRES ─── */
+  #horaires { background: var(--off-white); }
+
+  .routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .route-card {
+    background: white;
+    padding: 32px 28px;
+    position: relative;
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+
+  .route-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+
+  .route-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--red);
+  }
+
+  .route-from-to {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.25rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+
+  .route-arrow { color: var(--red); margin: 0 6px; }
+
+  .route-info {
+    font-size: 0.82rem; color: var(--gray);
+    margin-bottom: 20px;
+    display: flex; gap: 16px;
+  }
+
+  .route-info span { display: flex; align-items: center; gap: 4px; }
+
+  .schedule-list { list-style: none; }
+
+  .schedule-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #F0EEEA;
+    font-size: 0.9rem;
+  }
+
+  .schedule-list li:last-child { border-bottom: none; }
+
+  .sched-time {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.05rem;
+    color: var(--dark);
+  }
+
+  .sched-tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .tag-express { background: #FFEAEA; color: var(--red); }
+  .tag-direct { background: #E8F5E9; color: #2E7D32; }
+  .tag-nuit { background: #EAF0FF; color: #1565C0; }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+
+  .service-card {
+    padding: 36px 24px;
+    border: 2px solid #E8E4DE;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--red);
+    background: #FFF5F5;
+  }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+  }
+
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.2rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .service-desc {
+    font-size: 0.88rem; color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ─── ABOUT ─── */
+  #apropos {
+    background: var(--dark);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 520px;
+  }
+
+  .about-text {
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .about-text .section-label { color: var(--red-light); }
+  .about-text .section-label::before { background: var(--red-light); }
+  .about-text .section-title { color: white; }
+
+  .about-text p {
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75; font-size: 1rem;
+    margin-bottom: 32px;
+  }
+
+  .about-visual {
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual .big-k {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18rem;
+    color: rgba(255,255,255,0.08);
+    position: absolute;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .about-visual .kanga-big {
+    font-size: 7rem;
+    position: relative; z-index: 2;
+    animation: kangarooBounce 3s ease-in-out infinite;
+  }
+
+  /* ─── CONTACT / FOOTER ─── */
+  footer {
+    background: #111;
+    color: white;
+    padding: 60px 80px 32px;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 48px;
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand p {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.88rem; line-height: 1.6;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--red-light);
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 8px;
+    font-size: 0.88rem; color: rgba(255,255,255,0.55);
+  }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    background: var(--dark);
+    overflow: hidden; padding: 12px 0;
+    border-top: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+  }
+  .ticker {
+    display: flex; width: max-content;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker span {
+    white-space: nowrap;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: white; padding: 0 40px;
+  }
+  .ticker span.sep { color: var(--red); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 24px; }
+    .hero-kangaroo { display: none; }
+    .stats-bar { padding: 24px; gap: 32px; }
+    .section { padding: 60px 24px; }
+    #apropos { grid-template-columns: 1fr; }
+    .about-visual { min-height: 280px; }
+    .about-text { padding: 60px 24px; }
+    footer { padding: 40px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="kangaroo-icon">🦘</div>
+    <span>Saramaya</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#horaires">Horaires</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🦘 Transport de confiance depuis 2008</div>
+    <h1>Voyagez<br><em>Vite.</em><br>Voyagez<br>Bien.</h1>
+    <p class="hero-sub">Saramaya relie les villes, rapproche les personnes. Un réseau de transport fiable, confortable et ponctuel — partout où vous voulez aller.</p>
+    <div class="hero-cta">
+      <a href="#horaires" class="btn-primary">Voir les horaires</a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+  </div>
+  <div class="hero-kangaroo">
+    <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <ellipse cx="155" cy="210" rx="70" ry="90" fill="#D62828"/>
+      <ellipse cx="185" cy="108" rx="38" ry="32" fill="#D62828"/>
+      <ellipse cx="208" cy="122" rx="18" ry="12" fill="#B82020"/>
+      <ellipse cx="168" cy="82" rx="10" ry="16" fill="#D62828"/>
+      <ellipse cx="196" cy="78" rx="9" ry="15" fill="#D62828"/>
+      <circle cx="193" cy="108" r="5" fill="white"/>
+      <circle cx="194" cy="108" r="2.5" fill="#1A1A1A"/>
+      <ellipse cx="212" cy="120" rx="4" ry="3" fill="#8B0000"/>
+      <path d="M130 175 Q100 200 95 230 Q98 235 105 230 Q115 210 140 190" fill="#D62828"/>
+      <path d="M165 165 Q190 180 200 210 Q195 218 188 212 Q180 190 160 178" fill="#B82020"/>
+      <path d="M90 270 Q60 290 50 330 Q55 340 65 335 Q80 300 100 280" fill="#D62828"/>
+      <path d="M110 280 Q90 310 80 350 Q88 362 98 355 Q108 325 125 295" fill="#B82020"/>
+      <path d="M170 275 Q185 310 200 350 Q192 362 182 356 Q168 322 155 290" fill="#B82020"/>
+      <ellipse cx="90" cy="357" rx="20" ry="8" fill="#8B0000"/>
+      <ellipse cx="191" cy="358" rx="22" ry="8" fill="#8B0000"/>
+      <path d="M128 220 Q118 260 130 285 Q155 295 175 278 Q180 255 168 218 Z" fill="#B82020" opacity="0.8"/>
+      <circle cx="150" cy="255" r="18" fill="#D62828"/>
+      <circle cx="144" cy="249" r="4" fill="white"/>
+      <circle cx="145" cy="249" r="2" fill="#1A1A1A"/>
+      <circle cx="156" cy="249" r="4" fill="white"/>
+      <circle cx="157" cy="249" r="2" fill="#1A1A1A"/>
+      <text x="155" y="215" font-family="'Bebas Neue', sans-serif" font-size="18" fill="white" text-anchor="middle" opacity="0.9">SARAMAYA</text>
+    </svg>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Ouagadougou → Bobo-Dioulasso</span><span class="sep">✦</span>
+    <span>Départs quotidiens</span><span class="sep">✦</span>
+    <span>Climatisation à bord</span><span class="sep">✦</span>
+    <span>Bagages inclus</span><span class="sep">✦</span>
+    <span>Réservation en ligne disponible</span><span class="sep">✦</span>
+    <span>Koudougou → Dédougou → Bobo</span><span class="sep">✦</span>
+    <span>Service Express 7j/7</span><span class="sep">✦</span>
+    <span>Ouagadougou → Bobo-Dioulasso</span><span class="sep">✦</span>
+    <span>Départs quotidiens</span><span class="sep">✦</span>
+    <span>Climatisation à bord</span><span class="sep">✦</span>
+    <span>Bagages inclus</span><span class="sep">✦</span>
+    <span>Réservation en ligne disponible</span><span class="sep">✦</span>
+    <span>Koudougou → Dédougou → Bobo</span><span class="sep">✦</span>
+    <span>Service Express 7j/7</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">28</div><div class="stat-label">Lignes actives</div></div>
+  <div class="stat"><div class="stat-num">1 200+</div><div class="stat-label">Voyageurs / jour</div></div>
+  <div class="stat"><div class="stat-num">15 ans</div><div class="stat-label">D'expérience</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Ponctualité</div></div>
+</div>
+
+<!-- HORAIRES -->
+<section class="section" id="horaires">
+  <div class="section-label">Horaires</div>
+  <div class="section-title">Nos lignes & départs</div>
+  <div class="routes-grid">
+
+    <div class="route-card">
+      <div class="route-from-to">Ouagadougou <span class="route-arrow">→</span> Bobo-Dioulasso</div>
+      <div class="route-info">
+        <span>🕐 5h30 de trajet</span>
+        <span>💺 48 places</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="sched-time">05:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">07:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">10:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">13:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">16:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">21:00</span><span class="sched-tag tag-nuit">Nuit</span></li>
+      </ul>
+    </div>
+
+    <div class="route-card">
+      <div class="route-from-to">Bobo-Dioulasso <span class="route-arrow">→</span> Ouagadougou</div>
+      <div class="route-info">
+        <span>🕐 5h30 de trajet</span>
+        <span>💺 48 places</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="sched-time">04:30</span><span class="sched-tag tag-nuit">Nuit</span></li>
+        <li><span class="sched-time">06:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">09:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">12:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">15:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">20:00</span><span class="sched-tag tag-nuit">Nuit</span></li>
+      </ul>
+    </div>
+
+    <div class="route-card">
+      <div class="route-from-to">Ouagadougou <span class="route-arrow">→</span> Koudougou</div>
+      <div class="route-info">
+        <span>🕐 2h00 de trajet</span>
+        <span>💺 40 places</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="sched-time">06:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">09:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">11:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">14:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">17:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">19:30</span><span class="sched-tag tag-direct">Direct</span></li>
+      </ul>
+    </div>
+
+    <div class="route-card">
+      <div class="route-from-to">Ouagadougou <span class="route-arrow">→</span> Fada N'Gourma</div>
+      <div class="route-info">
+        <span>🕐 3h15 de trajet</span>
+        <span>💺 44 places</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="sched-time">06:00</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">08:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">12:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">15:30</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">22:00</span><span class="sched-tag tag-nuit">Nuit</span></li>
+      </ul>
+    </div>
+
+    <div class="route-card">
+      <div class="route-from-to">Bobo-Dioulasso <span class="route-arrow">→</span> Dédougou</div>
+      <div class="route-info">
+        <span>🕐 2h45 de trajet</span>
+        <span>💺 36 places</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="sched-time">07:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">10:30</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">13:30</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">16:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">20:30</span><span class="sched-tag tag-nuit">Nuit</span></li>
+      </ul>
+    </div>
+
+    <div class="route-card">
+      <div class="route-from-to">Ouagadougou <span class="route-arrow">→</span> Ouahigouya</div>
+      <div class="route-info">
+        <span>🕐 3h00 de trajet</span>
+        <span>💺 44 places</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="sched-time">05:30</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">08:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">11:00</span><span class="sched-tag tag-direct">Direct</span></li>
+        <li><span class="sched-time">14:30</span><span class="sched-tag tag-express">Express</span></li>
+        <li><span class="sched-time">18:00</span><span class="sched-tag tag-direct">Direct</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">Nos services</div>
+  <div class="section-title">Voyage confortable<br>à chaque étape</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <div class="service-title">Climatisation</div>
+      <p class="service-desc">Tous nos véhicules sont équipés d'une climatisation performante pour un confort optimal même par forte chaleur.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧳</div>
+      <div class="service-title">Bagages inclus</div>
+      <p class="service-desc">Jusqu'à 25 kg de bagages en soute inclus dans chaque billet. Excédent possible à tarif préférentiel.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📍</div>
+      <div class="service-title">Suivi en temps réel</div>
+      <p class="service-desc">Suivez votre bus en direct via notre application et recevez des alertes en cas de modification d'horaire.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎟️</div>
+      <div class="service-title">Réservation facile</div>
+      <p class="service-desc">Réservez votre place en ligne, par téléphone ou directement en gare. Paiement mobile accepté.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👨‍✈️</div>
+      <div class="service-title">Chauffeurs formés</div>
+      <p class="service-desc">Nos conducteurs sont certifiés, formés à la sécurité et expérimentés sur chaque ligne du réseau.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌙</div>
+      <div class="service-title">Bus de nuit</div>
+      <p class="service-desc">Sièges inclinables, couvertures et silence garanti sur nos lignes nocturnes pour un repos optimal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="apropos">
+  <div class="about-text">
+    <div class="section-label">À propos</div>
+    <div class="section-title">Né pour<br>bouger vite.</div>
+    <p>Fondée en 2008, Saramaya Transport est née d'une conviction simple : chaque voyageur mérite un trajet sûr, ponctuel et digne. Comme le kangourou, notre emblème, nous avançons avec énergie, agilité et endurance.</p>
+    <p>Aujourd'hui, nous desservons plus de 28 lignes à travers le pays avec une flotte moderne et un personnel dévoué. Saramaya, c'est plus qu'une compagnie de transport — c'est un lien entre les communautés.</p>
+    <a href="#contact" class="btn-primary">Nous rejoindre</a>
+  </div>
+  <div class="about-visual">
+    <div class="big-k">S</div>
+    <div class="kanga-big">🦘</div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:16px;">
+        <div class="kangaroo-icon">🦘</div>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:white;letter-spacing:0.1em;">Saramaya</span>
+      </div>
+      <p>Transport fiable, rapide et humain. Saramaya vous emmène là où vous devez aller.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Lignes principales</h4>
+      <ul>
+        <li>Ouaga → Bobo-Dioulasso</li>
+        <li>Ouaga → Koudougou</li>
+        <li>Ouaga → Fada N'Gourma</li>
+        <li>Ouaga → Ouahigouya</li>
+        <li>Bobo → Dédougou</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires gare centrale</h4>
+      <ul>
+        <li>Lun–Ven : 04h30 – 22h00</li>
+        <li>Samedi : 05h00 – 21h00</li>
+        <li>Dimanche : 06h00 – 20h00</li>
+        <li>Jours fériés : 07h00 – 18h00</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📞 +226 25 30 XX XX</li>
+        <li>📧 info@saramaya.bf</li>
+        <li>📍 Gare Routière Centrale, Ouagadougou</li>
+        <li>📱 Application mobile disponible</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Saramaya Transport — Tous droits réservés</span>
+    <span>Conçu avec 🦘 par l'équipe Saramaya</span>
+  </div>
+</footer>
+
+</body>
+</html>
